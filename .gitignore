@@ -1,0 +1,39 @@
+# 忽略大文件
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+
+# 忽略办公文档
+*.pptx
+*.ppt
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.pdf
+
+# 忽略临时文件
+~$*
+*.tmp
+*.temp
+*.log
+
+# 忽略系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 忽略开发环境
+node_modules/
+.vscode/
+.idea/
+*.swp
+
+# 忽略图片（根据需求选择是否忽略）
+# *.png
+# *.jpg
+# *.jpeg
+# *.gif
+# *.svg

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>品牌故事页面 - 响应式设计测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(0, 47, 167, 0.03), rgba(0, 240, 255, 0.02));
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 47, 167, 0.1);
+        }
+        
+        h1 {
+            color: #002FA7;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+        
+        .test-section {
+            margin: 40px 0;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 47, 167, 0.1);
+        }
+        
+        .test-title {
+            color: #FF6B6B;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .test-item {
+            background: linear-gradient(135deg, #002FA7, #00F0FF);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+        
+        .test-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .media-test {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .media-box {
+            flex: 1;
+            min-width: 200px;
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px dashed #002FA7;
+        }
+        
+        .color-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .color-box {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .klein-blue { background: #002FA7; }
+        .neon-cyan { background: #00F0FF; color: #002FA7; }
+        .coral { background: #FF6B6B; }
+        .white { background: white; color: #333; border: 2px solid #ddd; }
+        .dark-gray { background: #1A1A1A; }
+        
+        .result {
+            background: #4CAF50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 1.2em;
+        }
+        
+        .viewport-info {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 47, 167, 0.9);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-family: monospace;
+        }
+        
+        @media (max-width: 1024px) {
+            .test-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .test-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .test-container {
+                padding: 20px;
+            }
+            
+            .media-box {
+                min-width: 100%;
+            }
+            
+            h1 {
+                font-size: 1.75rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .test-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .color-box {
+                width: 60px;
+                height: 60px;
+                font-size: 0.7rem;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="viewport-info">
+        视口宽度: <span id="viewportWidth">0</span>px<br>
+        当前断点: <span id="breakpoint">-</span>
+    </div>
+    
+    <div class="test-container">
+        <h1>自茶仓 U-Tea Lab 品牌故事页面 - 响应式设计测试</h1>
+        
+        <p>这个页面测试品牌故事页面的响应式布局和品牌颜色是否正常工作。</p>
+        
+        <div class="test-section">
+            <h2 class="test-title">品牌颜色系统测试</h2>
+            <p>确保所有品牌颜色正确显示：</p>
+            <div class="color-palette">
+                <div class="color-box klein-blue">克莱因蓝<br>#002FA7</div>
+                <div class="color-box neon-cyan">霓虹青<br>#00F0FF</div>
+                <div class="color-box coral">珊瑚橙<br>#FF6B6B</div>
+                <div class="color-box white">白色</div>
+                <div class="color-box dark-gray">深灰<br>#1A1A1A</div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">响应式网格系统测试</h2>
+            <p>调整浏览器窗口大小，观察网格布局的变化：</p>
+            <div class="test-grid">
+                <div class="test-item">Hero<br>全屏背景</div>
+                <div class="test-item">时间轴<br>桌面横向/移动纵向</div>
+                <div class="test-item">文化地图<br>省份交互</div>
+                <div class="test-item">科技标签<br>智能设备</div>
+                <div class="test-item">区块链<br>溯源演示</div>
+                <div class="test-item">透明定价<br>饼图对比</div>
+                <div class="test-item">社会责任<br>滚动计数器</div>
+                <div class="test-item">荣誉墙<br>媒体滚动</div>
+                <div class="test-item">底部CTA<br>克莱因蓝背景</div>
+            </div>
+            <p>预期行为：</p>
+            <ul>
+                <li>桌面端 (≥1024px): 3-4列网格</li>
+                <li>平板端 (768px-1023px): 2-3列网格</li>
+                <li>手机端 (≤767px): 1-2列网格</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">媒体查询断点测试</h2>
+            <p>不同屏幕尺寸下的布局变化：</p>
+            <div class="media-test">
+                <div class="media-box">
+                    <strong>大桌面 (>1200px)</strong><br>
+                    • 横向时间轴<br>
+                    • 文化地图两栏布局<br>
+                    • 完整品牌导航
+                </div>
+                <div class="media-box">
+                    <strong>平板 (768px-1023px)</strong><br>
+                    • 纵向时间轴<br>
+                    • 文化地图单栏<br>
+                    • 简化导航
+                </div>
+                <div class="media-box">
+                    <strong>手机 (≤767px)</strong><br>
+                    • 全宽布局<br>
+                    • 触摸友好交互<br>
+                    • 隐藏复杂导航
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">交互功能测试</h2>
+            <p>品牌故事页面包含以下交互功能：</p>
+            <div class="test-grid">
+                <div class="test-item">Hero轮播<br>5秒自动切换</div>
+                <div class="test-item">时间轴点击<br>模态框详情</div>
+                <div class="test-item">省份点击<br>非遗详情展示</div>
+                <div class="test-item">标签页切换<br>科技内容切换</div>
+                <div class="test-item">数字动画<br>滚动计数器</div>
+                <div class="test-item">媒体滚动<br>荣誉墙自动滚动</div>
+            </div>
+        </div>
+        
+        <div class="result">
+            ✅ 响应式设计测试准备就绪！<br>
+            主品牌故事页面可在 index.html 中查看，点击下方按钮打开。
+        </div>
+        
+        <button onclick="window.open('index.html', '_blank')" style="
+            background: linear-gradient(135deg, #002FA7, #00F0FF);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin: 30px auto;
+            display: block;
+            cursor: pointer;
+            transition: all 0.3s;
+        ">打开完整的品牌故事页面</button>
+    </div>
+    
+    <script>
+        // Viewport size tracker
+        function updateViewportInfo() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            let breakpoint = '';
+            
+            if (width >= 1200) {
+                breakpoint = '大桌面 (>1200px)';
+            } else if (width >= 1024) {
+                breakpoint = '桌面端 (1024px-1199px)';
+            } else if (width >= 768) {
+                breakpoint = '平板端 (768px-1023px)';
+            } else if (width >= 480) {
+                breakpoint = '手机端 (480px-767px)';
+            } else {
+                breakpoint = '小手机 (<480px)';
+            }
+            
+            document.getElementById('viewportWidth').textContent = width;
+            document.getElementById('breakpoint').textContent = breakpoint;
+        }
+        
+        window.addEventListener('resize', updateViewportInfo);
+        window.addEventListener('load', updateViewportInfo);
+        
+        // Add some interactivity to test items
+        document.querySelectorAll('.test-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>
